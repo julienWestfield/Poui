@@ -1,0 +1,21 @@
+#!/bin/bash
+# Puts the distro's name back whenever Arch's `filesystem` or `grub` package
+# is installed or updated.
+set -eu
+. /usr/lib/distro/release.conf
+cat > /usr/lib/os-release <<REL
+NAME="$DISTRO_NAME"
+PRETTY_NAME="$DISTRO_NAME $DISTRO_VERSION"
+ID=$DISTRO_ID
+ID_LIKE=arch
+BUILD_ID=rolling
+VERSION_ID="$DISTRO_VERSION"
+ANSI_COLOR="38;2;246;194;68"
+HOME_URL="$DISTRO_URL"
+LOGO=distro-logo
+REL
+[ -e /etc/os-release ] || ln -s ../usr/lib/os-release /etc/os-release
+printf '%s \\r (\\l)\n\n' "$DISTRO_NAME" > /etc/issue
+if [ -f /etc/default/grub ]; then
+  sed -i "s|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR=\"$DISTRO_NAME\"|" /etc/default/grub
+fi

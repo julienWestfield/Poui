@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=Poui
+Comment=Original leaf-shaped icons, falling back to Breeze
+Inherits=breeze,hicolor
+Directories=scalable/apps,scalable/places
+
+[scalable/apps]
+Context=Applications
+Size=64
+MinSize=22
+MaxSize=512
+Type=Scalable
+
+[scalable/places]
+Context=Places
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable

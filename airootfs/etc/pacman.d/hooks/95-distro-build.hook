@@ -1,0 +1,10 @@
+# Runs once, while the ISO is being built. The script deletes this file.
+[Trigger]
+Operation = Install
+Type = Package
+Target = *
+
+[Action]
+Description = Setting up the live system...
+When = PostTransaction
+Exec = /usr/bin/bash /usr/lib/distro/build-setup

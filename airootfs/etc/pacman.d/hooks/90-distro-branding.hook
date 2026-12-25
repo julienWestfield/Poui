@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = grub
+
+[Action]
+Description = Applying distro branding...
+When = PostTransaction
+Exec = /usr/bin/bash /usr/lib/distro/apply-branding

@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.distro.desktop",
+    "Name": "Poui Light",
+    "Description": "Top bar and floating dock, light",
+    "Category": "",
+    "License": "GPL-3.0-or-later",
+    "Version": "0.1"
+  },
+  "X-Plasma-APIVersion": "2"
+}

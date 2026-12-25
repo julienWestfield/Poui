@@ -1,0 +1,2 @@
+#!/bin/sh
+PYTHONPATH=/usr/lib/desktop-ai exec /usr/bin/python3 -m desktop_ai.gui "$@"

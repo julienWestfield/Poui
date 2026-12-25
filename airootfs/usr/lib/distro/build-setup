@@ -1,0 +1,46 @@
+#!/bin/bash
+# Runs once inside the new system while the ISO is being built.
+set -eu
+. /usr/lib/distro/release.conf
+
+# --- language and clock ---
+sed -i 's/^#\(en_US.UTF-8\|en_GB.UTF-8\) /\1 /' /etc/locale.gen
+locale-gen
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+echo "$DISTRO_ID" > /etc/hostname
+
+# --- services ---
+for s in NetworkManager bluetooth sddm ollama power-profiles-daemon systemd-timesyncd; do
+  systemctl enable "$s.service"
+done
+for s in cups.socket qemu-guest-agent.service vboxservice.service; do
+  systemctl enable "$s" 2>/dev/null || true
+done
+systemctl set-default graphical.target
+
+# --- the AI model, if it was bundled ---
+install -d -o ollama -g ollama /var/lib/ollama /var/lib/ollama/models
+chown -R ollama:ollama /var/lib/ollama
+
+# --- live session only: no password, automatic login. install-prepare undoes this ---
+useradd -m -c "Live user" -G wheel -s /bin/bash live
+passwd -d live
+echo 'live ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/00-live
+chmod 440 /etc/sudoers.d/00-live
+mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=live\nSession=plasma\n' > /etc/sddm.conf.d/00-live.conf
+printf '[Daemon]\nAutolock=false\nLockOnResume=false\n' > /home/live/.config/kscreenlockerrc
+install -d -o live -g live /home/live/Desktop
+install -m 755 -o live -g live /usr/share/applications/distro-installer.desktop /home/live/Desktop/
+chown -R live:live /home/live
+
+# --- login screen ---
+if [ -d /usr/share/sddm/themes/breeze ]; then
+  printf '[Theme]\nCurrent=breeze\n' > /etc/sddm.conf.d/10-theme.conf
+  printf '[General]\nbackground=/usr/share/wallpapers/PouiDay/contents/images/3840x2160.jpg\ntype=image\n' \
+    > /usr/share/sddm/themes/breeze/theme.conf.user
+fi
+
+gtk-update-icon-cache -q /usr/share/icons/Poui 2>/dev/null || true
+rm -f /etc/pacman.d/hooks/95-distro-build.hook

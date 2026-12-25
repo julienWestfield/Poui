@@ -1,0 +1,18 @@
+#!/bin/bash
+# Runs inside the installed system after users and settings are in place.
+set -eu
+
+mkinitcpio -P
+
+# Create this machine's own package-signing keyring.
+rm -rf /etc/pacman.d/gnupg
+pacman-key --init
+pacman-key --populate archlinux
+# Stop its helper, or the disk stays busy and can't be unmounted.
+gpgconf --homedir /etc/pacman.d/gnupg --kill all || true
+
+# The installer isn't needed any more.
+pacman -Rns --noconfirm calamares mkinitcpio-archiso || true
+rm -rf /etc/calamares /usr/bin/distro-installer /usr/share/applications/distro-installer.desktop
+
+chown -R ollama:ollama /var/lib/ollama

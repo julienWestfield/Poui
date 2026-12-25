@@ -1,0 +1,3 @@
+#!/bin/sh
+# Calamares needs root, and needs the live user's display settings to show up.
+exec sudo -E QT_QPA_PLATFORMTHEME= calamares "$@"

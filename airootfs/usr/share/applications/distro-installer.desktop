@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install @NAME@
+Comment=Install this system on the computer
+Exec=/usr/bin/distro-installer
+Icon=system-os-installer
+Terminal=false
+Categories=System;

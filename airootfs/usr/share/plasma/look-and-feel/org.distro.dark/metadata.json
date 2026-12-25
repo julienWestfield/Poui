@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.distro.dark",
+    "Name": "Poui Dark",
+    "Description": "Top bar and floating dock, dark",
+    "Category": "",
+    "License": "GPL-3.0-or-later",
+    "Version": "0.1"
+  },
+  "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,5 @@
+[Icon Theme]
+Name=Poui Dark
+Comment=Poui icons for dark mode
+Inherits=Poui,breeze-dark,hicolor
+Directories=

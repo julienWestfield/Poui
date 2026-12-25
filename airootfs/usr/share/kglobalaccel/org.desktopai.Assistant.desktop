@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Ask
+GenericName=AI Assistant
+Comment=Ask the built-in AI, or have it do something for you
+Exec=/usr/bin/ai-assistant
+Icon=desktop-ai
+Terminal=false
+Categories=Utility;
+Keywords=ai;assistant;chat;llm;help;
+StartupNotify=true
+StartupWMClass=org.desktopai.Assistant
+X-KDE-Shortcuts=Meta+Shift+Space

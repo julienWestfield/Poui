@@ -1,0 +1,32 @@
+---
+componentName: distro
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,560px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: "@NAME@"
+  shortProductName: "@NAME@"
+  version: "@VERSION@"
+  shortVersion: "@VERSION@"
+  versionedName: "@NAME@ @VERSION@"
+  shortVersionedName: "@NAME@ @VERSION@"
+  bootloaderEntryName: "@NAME@"
+  productUrl: "@URL@"
+  supportUrl: "@URL@"
+  knownIssuesUrl: "@URL@"
+  releaseNotesUrl: "@URL@"
+images:
+  productLogo: "logo.svg"
+  productIcon: "logo.svg"
+  productWelcome: "welcome.jpg"
+style:
+  SidebarBackground: "#17324A"
+  SidebarText: "#E8EEF1"
+  SidebarTextCurrent: "#17324A"
+  SidebarBackgroundCurrent: "#F6C244"
+slideshow: "show.qml"
+slideshowAPI: 2

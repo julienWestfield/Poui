@@ -1,0 +1,27 @@
+#!/bin/bash
+# Runs inside the freshly copied system on the target disk, before the new
+# user is created. Turns the live image into a normal installation.
+set -eu
+
+# Live-only accounts, logins and boot settings
+userdel -rf live 2>/dev/null || true
+rm -f /etc/sudoers.d/00-live /etc/sddm.conf.d/00-live.conf
+rm -f /etc/mkinitcpio.conf.d/archiso.conf /etc/modules-load.d/archiso.conf
+rm -f /etc/systemd/system/multi-user.target.wants/pacman-init.service \
+      /etc/systemd/system/pacman-init.service /etc/systemd/system/etc-pacman.d-gnupg.mount
+passwd -l root
+
+# The ISO build empties /boot, so put the kernel back.
+kernel=$(find /usr/lib/modules -mindepth 2 -maxdepth 2 -name vmlinuz | sort -V | tail -n1)
+[ -n "$kernel" ] || { echo "No kernel found in /usr/lib/modules" >&2; exit 1; }
+install -Dm644 "$kernel" /boot/vmlinuz-linux
+
+cat > /etc/mkinitcpio.d/linux.preset <<PRE
+ALL_kver="/boot/vmlinuz-linux"
+PRESETS=('default')
+default_image="/boot/initramfs-linux.img"
+PRE
+
+# List Windows or other systems in the boot menu for dual-boot machines.
+sed -i '/GRUB_DISABLE_OS_PROBER/d' /etc/default/grub
+echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
