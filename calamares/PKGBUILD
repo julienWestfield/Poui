@@ -1,0 +1,25 @@
+# Calamares, the graphical installer, built from its official release.
+# It isn't in Arch's own repositories. The checksum pins the exact source.
+pkgname=calamares
+pkgver=3.4.3
+pkgrel=1
+pkgdesc="Distribution-independent installer framework"
+arch=('x86_64')
+url="https://codeberg.org/Calamares/calamares"
+license=('GPL-3.0-or-later')
+depends=('kcoreaddons' 'kpmcore' 'libpwquality' 'qt6-declarative' 'qt6-svg' 'yaml-cpp' 'python' 'hicolor-icon-theme')
+makedepends=('cmake' 'extra-cmake-modules' 'libglvnd' 'ninja' 'qt6-tools' 'qt6-translations')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('144cbbf6bdcebfb21685950db4f0777218519df095f62f4aa392f28348110d18')
+
+build() {
+  cmake -B build -S "$pkgname-$pkgver" -G Ninja -Wno-dev \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+    -DWITH_QT6=ON -DINSTALL_CONFIG=ON -DBUILD_TESTING=OFF -DKDE_INSTALL_SYSCONFDIR=/etc \
+    -DSKIP_MODULES="dracut dracutlukscfg dummycpp dummyprocess dummypython dummypythonqt initramfs initramfscfg interactiveterminal services-openrc"
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
