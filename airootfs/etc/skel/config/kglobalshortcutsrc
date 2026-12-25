@@ -1,0 +1,5 @@
+[services][org.desktopai.Assistant.desktop]
+_launch=Meta+Shift+Space
+
+[services][org.kde.krunner.desktop]
+_launch=Meta+Space	Alt+Space	Search

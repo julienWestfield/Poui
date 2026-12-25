@@ -59,6 +59,9 @@ mkdir "$PROFILE/airootfs"
    if [ -e "$keep" ] || [ -L "$keep" ]; then cp -a --parents "$keep" "$PROFILE/airootfs/"; fi
  done)
 cp -r "$SRC/airootfs/." "$PROFILE/airootfs/"
+# Stored without its leading dot, because browsers' upload windows skip hidden folders.
+[ -f "$PROFILE/airootfs/etc/skel/config/kdeglobals" ] || die "airootfs/etc/skel/config is missing. Upload it and try again."
+mv "$PROFILE/airootfs/etc/skel/config" "$PROFILE/airootfs/etc/skel/.config"
 printf '%s\n' "${packages[@]}" calamares > "$PROFILE/packages.x86_64"
 printf '\n[distro-local]\nSigLevel = Optional TrustAll\nServer = file://%s\n' "$REPO" >> "$PROFILE/pacman.conf"
 

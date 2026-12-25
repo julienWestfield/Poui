@@ -61,7 +61,7 @@ To use another model, change `AI_MODEL` in `distro.conf` before building, or edi
 | Which apps are included | `packages.txt` |
 | Icons, logo, wallpapers | `art/generate.py`, then run it |
 | Dock and menu bar | `airootfs/usr/share/plasma/look-and-feel/*/contents/layouts/` |
-| Default settings for new users | `airootfs/etc/skel/.config/` |
+| Default settings for new users | `airootfs/etc/skel/config/` |
 | What the AI can do | `airootfs/usr/lib/desktop-ai/desktop_ai/tools.py` |
 | Installer | `airootfs/etc/calamares/` |
 
